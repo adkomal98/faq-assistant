@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groww MF FAQ Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' stroke='%2300B386' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 40px;
+    }
+
+    /* ── Top nav ── */
+    .topnav {
+      width: 100%;
+      background: #00B386;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .logo-box {
+      width: 26px; height: 26px;
+      background: #fff;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-word { color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-links { display: flex; gap: 20px; margin-left: 4px; }
+    .nav-link { color: rgba(255,255,255,0.7); font-size: 13px; text-decoration: none; cursor: pointer; }
+    .nav-link.active { color: #fff; font-weight: 600; }
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 14px;
+    }
+
+    /* ── Main card ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #E8EDF2;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 28px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    /* ── Card header ── */
+    .card-header {
+      background: #00B386;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header-icon {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-header-title { color: #fff; font-size: 15px; font-weight: 600; }
+    .card-header-sub { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 1px; }
+
+    /* ── Welcome box ── */
+    .welcome {
+      background: #F0FDF9;
+      border-bottom: 1px solid #D1FAE5;
+      padding: 14px 22px;
+      font-size: 13px;
+      color: #065F46;
+      line-height: 1.6;
+    }
+    .welcome strong { color: #064E3B; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      background: #FFFBEB;
+      border-bottom: 1px solid #FDE68A;
+      padding: 10px 22px;
+      font-size: 12px;
+      color: #92400E;
+      line-height: 1.5;
+    }
+    .disclaimer strong { color: #78350F; }
+
+    /* ── Fund pills ── */
+    .fund-pills {
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid #F0F4F8;
+    }
+    .fund-pill {
+      background: #F0FDF9;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* ── Chips ── */
+    .chips-section { padding: 14px 22px 10px; }
+    .chips-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 6px 13px;
+      font-size: 12px;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      background: #E8F9F3;
+      border-color: #00B386;
+      color: #065F46;
+    }
+
+    /* ── Messages ── */
+    .messages {
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 60px;
+    }
+    .msg-user {
+      background: #00B386;
+      color: #fff;
+      border-radius: 16px 16px 4px 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      align-self: flex-end;
+      max-width: 80%;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .msg-bot {
+      background: #F8FAFC;
+      border: 1px solid #E8EDF2;
+      border-radius: 16px 16px 16px 4px;
+      padding: 12px 16px;
+      font-size: 13px;
+      align-self: flex-start;
+      max-width: 90%;
+      line-height: 1.65;
+    }
+    .msg-bot.refuse { background: #FFFBEB; border-color: #FDE68A; }
+    .answer { color: #1E293B; margin-bottom: 8px; }
+    .refuse-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #00B386;
+      text-decoration: none;
+      background: #E8F9F3;
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid #A7F3D0;
+      margin-top: 2px;
+      transition: background 0.15s;
+    }
+    .source-link:hover { background: #D1FAE5; }
+    .updated {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    /* ── Thinking dots ── */
+    .thinking { display: flex; gap: 4px; padding: 4px 0; align-items: center; }
+    .thinking span {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #00B386;
+      animation: bounce 1.2s infinite;
+    }
+    .thinking span:nth-child(2) { animation-delay: 0.2s; }
+    .thinking span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+
+    /* ── Input row ── */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px 18px;
+      border-top: 1px solid #F0F4F8;
+    }
+    .q-input {
+      flex: 1;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 24px;
+      padding: 11px 18px;
+      font-size: 13px;
+      color: #1E293B;
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+    .q-input::placeholder { color: #94A3B8; }
+    .q-input:focus {
+      border-color: #00B386;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(0,179,134,0.12);
+    }
+    .send-btn {
+      width: 42px; height: 42px;
+      background: #00B386;
+      border: none;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .send-btn:hover { background: #009970; }
+    .send-btn:active { transform: scale(0.94); }
+    .send-btn svg {
+      width: 18px; height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #94A3B8;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .footer a { color: #00B386; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .card { margin-top: 16px; border-radius: 12px; }
+      .nav-links { display: none; }
+      .nav-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top nav -->
+  <nav class="topnav">
+    <a class="logo-wrap" href="https://groww.in" target="_blank" rel="noopener">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                stroke="#00B386" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-word">groww</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-link">Stocks</span>
+      <span class="nav-link active">Mutual Funds</span>
+      <span class="nav-link">F&amp;O</span>
+      <span class="nav-link">IPO</span>
+    </div>
+    <span class="nav-badge">Facts only · No advice</span>
+  </nav>
+
+  <!-- Main card -->
+  <div class="card">
+
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-header-title">MF FAQ Assistant</div>
+        <div class="card-header-sub">Groww Asset Management Limited · 3 schemes</div>
+      </div>
+    </div>
+
+    <div class="welcome">
+      <strong>Ask factual questions</strong> about Groww AMC mutual fund schemes — expense ratio, exit load, minimum SIP, lock-in period, riskometer, benchmark, or how to download statements. Every answer includes one official source link.
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Facts only. No investment advice.</strong> This assistant provides factual scheme information sourced from official public pages. It does not recommend, compare, or suggest any investment action. Mutual fund investments are subject to market risk. Read all scheme-related documents carefully.
+    </div>
+
+    <div class="fund-pills">
+      <span class="fund-pill">Groww Large Cap Fund</span>
+      <span class="fund-pill">Groww ELSS Tax Saver Fund</span>
+      <span class="fund-pill">Groww Multicap Fund</span>
+    </div>
+
+    <div class="chips-section">
+      <div class="chips-label">Try asking</div>
+      <div class="chips" id="chips">
+        <div class="chip">Expense ratio of Groww Large Cap Fund?</div>
+        <div class="chip">ELSS lock-in period?</div>
+        <div class="chip">Minimum SIP for Groww Multicap Fund?</div>
+        <div class="chip">Exit load of Groww Large Cap Fund?</div>
+        <div class="chip">Benchmark of Groww Multicap Fund?</div>
+        <div class="chip">How to download capital gains statement?</div>
+        <div class="chip">Riskometer of Groww ELSS Fund?</div>
+        <div class="chip">ELSS tax benefit under 80C?</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-row">
+      <input class="q-input" id="q-input" type="text" maxlength="200"
+             placeholder="Ask a factual question about Groww MF schemes…" autocomplete="off" />
+      <button class="send-btn" id="send-btn" aria-label="Send question">
+        <svg viewBox="0 0 24 24">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Data sourced from official <a href="https://groww.in/mutual-funds/amc/groww-mutual-funds" target="_blank" rel="noopener">Groww AMC public pages</a>,
+    <a href="https://groww.in/help" target="_blank" rel="noopener">Groww Help Centre</a>, and AMFI disclosures.
+    Last synced: May 2026 · Not affiliated with Groww or Groww Asset Management Ltd.
+  </div>
+
+  <script>
+    const KB = [
+      {
+        patterns: [/expense.ratio.*large.cap|large.cap.*expense.ratio/i],
+        answer: "The expense ratio of Groww Large Cap Fund (Direct Growth) is 1.39% per annum. The Regular plan carries a higher expense ratio.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/expense.ratio.*elss|elss.*expense.ratio|expense.ratio.*tax.saver/i],
+        answer: "The expense ratio of Groww ELSS Tax Saver Fund (Direct Growth) is 1.49% per annum.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/expense.ratio.*multicap|multicap.*expense.ratio/i],
+        answer: "The expense ratio of Groww Multicap Fund (Direct Growth) is approximately 0.51% per annum. The Regular plan expense ratio is higher at around 2.36%.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/expense.ratio(?!.*large|.*elss|.*multicap)/i, /what is the expense/i],
+        answer: "Expense ratios for Groww AMC direct plans — Large Cap Fund: 1.39%, ELSS Tax Saver Fund: 1.49%, Multicap Fund: ~0.51%. Direct plans always carry a lower expense ratio than regular plans.",
+        source: "https://groww.in/mutual-funds/amc/groww-mutual-funds",
+        sourceLabel: "Groww — All Groww AMC Schemes",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/exit.load.*large.cap|large.cap.*exit.load/i],
+        answer: "Groww Large Cap Fund charges an exit load of 1% if redeemed within 7 days of investment. No exit load applies after 7 days.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/exit.load.*elss|elss.*exit.load|exit.load.*tax.saver/i],
+        answer: "Groww ELSS Tax Saver Fund does not levy an exit load. Redemption is not permitted during the mandatory 3-year lock-in, and no exit load applies after the lock-in period ends.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/exit.load.*multicap|multicap.*exit.load/i],
+        answer: "Groww Multicap Fund charges an exit load of 1% if redeemed within 1 year (365 days) of investment. No exit load applies after 1 year.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/exit.load(?!.*large|.*elss|.*multicap)/i],
+        answer: "Exit loads for Groww AMC funds — Large Cap Fund: 1% within 7 days; ELSS Tax Saver Fund: no exit load (3-year lock-in applies); Multicap Fund: 1% within 1 year.",
+        source: "https://groww.in/mutual-funds/amc/groww-mutual-funds",
+        sourceLabel: "Groww — All Groww AMC Schemes",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/minimum.sip.*large.cap|large.cap.*minimum.sip|min.*sip.*large.cap/i],
+        answer: "The minimum SIP amount for Groww Large Cap Fund is ₹500 per month. The minimum lump-sum (one-time) investment is also ₹500.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/minimum.sip.*elss|elss.*minimum.sip|min.*sip.*elss|min.*sip.*tax.saver/i],
+        answer: "The minimum SIP amount for Groww ELSS Tax Saver Fund is ₹500 per month. The minimum lump-sum investment is also ₹500.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/minimum.sip.*multicap|multicap.*minimum.sip|min.*sip.*multicap/i],
+        answer: "The minimum SIP amount for Groww Multicap Fund is ₹500 per month. The minimum lump-sum investment is also ₹500.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/minimum.sip|min.*sip|sip.*amount|sip.*minimum/i],
+        answer: "The minimum SIP for all three Groww AMC equity schemes is ₹500 per month — Large Cap Fund, ELSS Tax Saver Fund, and Multicap Fund all share this minimum.",
+        source: "https://groww.in/mutual-funds/amc/groww-mutual-funds",
+        sourceLabel: "Groww — All Groww AMC Schemes",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/lock.in.*elss|elss.*lock.in|lock.in.*tax.saver|lock.in period|3.year.lock/i],
+        answer: "The ELSS lock-in period is 3 years (36 months) as mandated by SEBI. Each SIP instalment in Groww ELSS Tax Saver Fund is locked in individually for 3 years from its respective investment date.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/lock.in.*large.cap|large.cap.*lock.in|lock.in.*multicap|multicap.*lock.in/i],
+        answer: "Groww Large Cap Fund and Groww Multicap Fund have no lock-in period — you may redeem at any time (exit load applies if redeemed within the specified window).",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/benchmark.*large.cap|large.cap.*benchmark/i],
+        answer: "The benchmark for Groww Large Cap Fund is the Nifty 100 Total Return Index (TRI).",
+        source: "https://www.indmoney.com/mutual-funds/groww-large-cap-fund-direct-plan-growth-option-3004",
+        sourceLabel: "INDmoney — Groww Large Cap Fund (sourced from fund disclosures)",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/benchmark.*elss|elss.*benchmark|benchmark.*tax.saver/i],
+        answer: "The benchmark for Groww ELSS Tax Saver Fund is the Nifty 500 Total Return Index (TRI).",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/benchmark.*multicap|multicap.*benchmark/i],
+        answer: "The benchmark for Groww Multicap Fund is the Nifty 500 Multicap 50:25:25 Total Return Index (TRI).",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/riskometer.*large.cap|large.cap.*riskometer|risk.*large.cap/i],
+        answer: "Groww Large Cap Fund is rated 'Very High' risk on the SEBI Riskometer. This is standard for equity large-cap funds investing in the top 100 stocks by market capitalisation.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/riskometer.*elss|elss.*riskometer|risk.*elss/i],
+        answer: "Groww ELSS Tax Saver Fund is rated 'Very High' risk on the SEBI Riskometer, as it is a diversified equity scheme investing across market capitalisations.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/riskometer.*multicap|multicap.*riskometer|risk.*multicap/i],
+        answer: "Groww Multicap Fund is rated 'Very High' risk on the SEBI Riskometer, as it invests across large, mid, and small-cap companies with minimum 25% allocation to each segment.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/riskometer|risk.level|risk.rating/i],
+        answer: "All three Groww AMC equity schemes — Large Cap Fund, ELSS Tax Saver Fund, and Multicap Fund — are rated 'Very High' risk on the SEBI Riskometer.",
+        source: "https://groww.in/p/riskometer",
+        sourceLabel: "Groww — Riskometer Explained",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/capital.gain.*statement|statement.*capital.gain|download.*statement|statement.*download/i],
+        answer: "To download your MF capital gains statement on Groww: go to your Profile → select 'Reports' → under 'Tax', choose 'Mutual Fund - Capital Gains' → select the financial year → click 'Download'.",
+        source: "https://groww.in/help/mutual-funds/mf-others/how-to-download-capital-gain-report--50",
+        sourceLabel: "Groww Help — How to download capital gain report",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/elss.statement|tax.proof|80c.*proof|download.*elss/i],
+        answer: "To download your ELSS tax proof (Section 80C) on Groww: go to Profile → 'Reports' → under 'Tax', find 'Mutual Fund - ELSS statement' → click 'Download'. The PDF password is your PAN number in capital letters.",
+        source: "https://groww.in/help/mutual-funds/order/how-to-download-tax-statement--for-elss--77",
+        sourceLabel: "Groww Help — ELSS tax statement download",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/cas|consolidated account statement|cams.*statement/i],
+        answer: "To get your Consolidated Account Statement (CAS): visit the CAMS website → click 'MF Investor' → select 'Statement' → choose 'CAS' → enter your email and PAN to receive it.",
+        source: "https://groww.in/help/mutual-funds/mf-track-and-switch/how-to-generate-my-consolidated-account-statement--cas--from-the-cams-website--60",
+        sourceLabel: "Groww Help — CAS from CAMS",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/elss.*tax benefit|tax.*80c|section.*80c|tax.benefit.*elss/i],
+        answer: "Investments in Groww ELSS Tax Saver Fund qualify for a tax deduction of up to ₹1.5 lakh per financial year under Section 80C of the Income Tax Act. The mandatory lock-in is 3 years.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/fund.manager.*large.cap|large.cap.*fund.manager/i],
+        answer: "Groww Large Cap Fund is managed by Anupam Tiwari, Saptarshee Chatterjee, and Gagan Thareja.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/fund.manager.*elss|elss.*fund.manager/i],
+        answer: "Groww ELSS Tax Saver Fund is managed by Paras Matalia and Nikhil Satam.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/fund.manager.*multicap|multicap.*fund.manager/i],
+        answer: "Groww Multicap Fund is managed by Anupam Tiwari, Saptarshee Chatterjee, and Gagan Thareja.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/aum.*large.cap|large.cap.*aum|assets.*large.cap/i],
+        answer: "As of May 2026, Groww Large Cap Fund has an AUM (Assets Under Management) of approximately ₹127.64 crore.",
+        source: "https://groww.in/mutual-funds/groww-large-cap-fund-direct-growth",
+        sourceLabel: "Groww — Large Cap Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/aum.*elss|elss.*aum|assets.*elss/i],
+        answer: "As of May 2026, Groww ELSS Tax Saver Fund has an AUM (Assets Under Management) of approximately ₹49.77 crore.",
+        source: "https://groww.in/mutual-funds/groww-elss-tax-saver-fund-direct-growth",
+        sourceLabel: "Groww — ELSS Tax Saver Fund page",
+        updated: "May 2026"
+      },
+      {
+        patterns: [/aum.*multicap|multicap.*aum|assets.*multicap/i],
+        answer: "As of May 2026, Groww Multicap Fund has an AUM (Assets Under Management) of approximately ₹376 crore.",
+        source: "https://groww.in/mutual-funds/groww-multicap-fund-direct-growth",
+        sourceLabel: "Groww — Multicap Fund page",
+        updated: "May 2026"
+      }
+    ];
+
+    const REFUSALS = [
+      /should i (buy|sell|invest|redeem|switch)/i,
+      /best fund|which fund (to|should)|recommend|advice|suggest/i,
+      /will.*(go up|rise|fall|perform|return|grow)/i,
+      /compare.*(returns|performance|which is better)/i,
+      /portfolio.*(allocat|build|construct)/i,
+      /good investment|worth investing|better than/i,
+      /target|goal.*(achieve|meet)/i
+    ];
+
+    const EXT_ICON = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+    function findAnswer(q) {
+      for (const r of REFUSALS) { if (r.test(q)) return { type: 'refuse' }; }
+      for (const e of KB) {
+        for (const p of e.patterns) {
+          if (p.test(q)) return { type: 'answer', ...e };
+        }
+      }
+      return { type: 'unknown' };
+    }
+
+    function appendMsg(html, cls) {
+      const d = document.createElement('div');
+      d.className = 'msg-bot' + (cls ? ' ' + cls : '');
+      d.innerHTML = html;
+      document.getElementById('messages').appendChild(d);
+      d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function appendUser(text) {
+      const d = document.createElement('div');
+      d.className = 'msg-user';
+      d.textContent = text;
+      document.getElementById('messages').appendChild(d);
+    }
+
+    function showThinking() {
+      const d = document.createElement('div');
+      d.className = 'msg-bot';
+      d.id = 'thinking';
+      d.innerHTML = '<div class="thinking"><span></span><span></span><span></span></div>';
+      document.getElementById('messages').appendChild(d);
+      d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideThinking() {
+      const t = document.getElementById('thinking');
+      if (t) t.remove();
+    }
+
+    function handleQ(q) {
+      q = q.trim();
+      if (!q) return;
+      appendUser(q);
+      showThinking();
+      setTimeout(() => {
+        hideThinking();
+        const res = findAnswer(q);
+        if (res.type === 'answer') {
+          appendMsg(
+            `<div class="answer">${res.answer}</div>` +
+            `<a class="source-link" href="${res.source}" target="_blank" rel="noopener">${EXT_ICON}${res.sourceLabel}</a>` +
+            `<div class="updated">Last updated from sources: ${res.updated}</div>`
+          );
+        } else if (res.type === 'refuse') {
+          appendMsg(
+            `<span class="refuse-badge">Outside scope</span>` +
+            `<div class="answer">This assistant provides facts only and cannot give investment advice, recommendations, or performance comparisons. For educational resources on evaluating mutual funds, visit the link below.</div>` +
+            `<a class="source-link" href="https://groww.in/p/mutual-funds" target="_blank" rel="noopener">${EXT_ICON}Groww — Mutual Funds Learning Centre</a>`,
+            'refuse'
+          );
+        } else {
+          appendMsg(
+            `<div class="answer">I don't have a fact-checked answer for that in my current knowledge base. Please verify directly on the official scheme page or SID/KIM document.</div>` +
+            `<a class="source-link" href="https://groww.in/mutual-funds/amc/groww-mutual-funds" target="_blank" rel="noopener">${EXT_ICON}Groww — All Groww AMC Schemes</a>`
+          );
+        }
+      }, 650);
+    }
+
+    document.getElementById('send-btn').addEventListener('click', () => {
+      const inp = document.getElementById('q-input');
+      const q = inp.value;
+      inp.value = '';
+      handleQ(q);
+    });
+
+    document.getElementById('q-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const q = e.target.value;
+        e.target.value = '';
+        handleQ(q);
+      }
+    });
+
+    document.querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => handleQ(c.textContent));
+    });
+  </script>
+
+</body>
+</html>
